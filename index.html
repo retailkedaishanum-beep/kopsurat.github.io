@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul Praktek - Membuat Kop Surat</title>
+    <!-- Memuat Tailwind CSS untuk styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Menggunakan font Inter sebagai default */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800 flex items-center justify-center min-h-screen p-4">
+
+    <div class="w-full max-w-4xl bg-white rounded-xl shadow-lg p-6 md:p-10 space-y-6">
+        
+        <!-- Header Utama -->
+        <div class="text-center">
+            <h1 class="text-3xl md:text-4xl font-bold text-blue-600">Modul Praktek TIK</h1>
+            <p class="text-gray-500 mt-2 text-lg">Membuat Kop Surat & Sisip Gambar</p>
+        </div>
+        
+        <!-- Area Input Absen -->
+        <div class="bg-gray-50 border border-gray-200 rounded-lg p-6">
+            <label for="nomorAbsen" class="block text-lg font-semibold mb-2 text-gray-700">1. Masukkan Nomor Absen Anda</label>
+            <div class="flex flex-col sm:flex-row gap-4">
+                <input type="number" id="nomorAbsen" class="w-full sm:w-1/2 flex-grow p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" placeholder="Contoh: 7 atau 12">
+                <button id="cekTugasBtn" class="w-full sm:w-auto bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-blue-700 active:bg-blue-800 transition shadow-md">Lihat Tugas</button>
+            </div>
+            <p id="error-message" class="text-red-500 mt-2 text-sm hidden">Nomor absen harus diisi dengan angka.</p>
+        </div>
+
+        <!-- Area Tampilan Tugas (Awalnya tersembunyi) -->
+        <div id="areaTugas" class="hidden border-t-4 border-blue-500 rounded-b-lg bg-blue-50/50 p-6 space-y-6">
+            <h2 id="judulTugas" class="text-2xl font-bold text-gray-800"></h2>
+            
+            <div>
+                <h3 class="text-lg font-semibold mb-2">Instruksi:</h3>
+                <ul class="list-disc list-inside space-y-1 text-gray-700">
+                    <li>Buatlah dokumen baru menggunakan aplikasi pengolah kata (seperti Microsoft Word atau Google Docs).</li>
+                    <li>Buatlah kop surat sesuai dengan detail di bawah ini.</li>
+                    <li>Sisipkan gambar/logo yang sesuai di bagian kiri atau tengah atas kop surat.</li>
+                    <li>Atur tata letak (layout), jenis huruf (font), dan ukuran huruf agar terlihat rapi dan profesional.</li>
+                    <li>Simpan pekerjaan Anda dalam format PDF dengan nama file: <strong>NamaLengkap_Kelas_NoAbsen.pdf</strong></li>
+                </ul>
+            </div>
+            
+            <div class="border rounded-lg p-4 bg-white">
+                 <h3 class="text-lg font-semibold mb-3">Detail Kop Surat:</h3>
+                 <div class="flex flex-col md:flex-row items-center gap-4 text-center">
+                    <img id="logo" src="" alt="Logo Instansi" class="h-24 w-24 object-contain">
+                    <div id="detailTeks" class="border-l-0 md:border-l-2 border-gray-200 pl-0 md:pl-4">
+                        <!-- Konten teks akan dimasukkan oleh JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-semibold mb-2">3. Unggah Hasil Tugas</h3>
+                <p class="text-gray-600 mb-4">Jika sudah selesai, klik tombol di bawah ini untuk mengumpulkan tugas Anda.</p>
+                <a href="https://forms.gle/ptjcEReKmUaooXAT9" target="_blank" class="inline-block bg-green-600 text-white font-semibold py-3 px-8 rounded-lg hover:bg-green-700 active:bg-green-800 transition shadow-md">
+                    Kumpulkan Tugas di Sini
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- Ambil elemen dari HTML ---
+        const nomorAbsenInput = document.getElementById('nomorAbsen');
+        const cekTugasBtn = document.getElementById('cekTugasBtn');
+        const areaTugas = document.getElementById('areaTugas');
+        const judulTugas = document.getElementById('judulTugas');
+        const logoImg = document.getElementById('logo');
+        const detailTeks = document.getElementById('detailTeks');
+        const errorMessage = document.getElementById('error-message');
+
+        // --- Data untuk setiap tugas ---
+        const tugasGanjil = {
+            judul: "Tugas: Kop Surat SMKN 4 JAKARTA",
+            logo: "https://placehold.co/100x100/E2E8F0/4A5568?text=Logo+SMKN+4",
+            alt: "Logo SMKN 4 Jakarta",
+            teks: `
+                <p class="font-semibold text-sm md:text-base">PEMERINTAH PROVINSI DAERAH KHUSUS IBUKOTA JAKARTA</p>
+                <p class="font-semibold text-sm md:text-base">DINAS PENDIDIKAN</p>
+                <p class="font-bold text-lg md:text-xl text-blue-800">SEKOLAH MENENGAH KEJURUAN (SMK) NEGERI 4 JAKARTA</p>
+                <p class="text-xs md:text-sm">Kelompok : Teknologi dan Rekayasa, Teknologi Informasi dan Komunikasi</p>
+                <p class="text-xs md:text-sm">Jl. Rorotan VI, Kel. Rorotan, Kec. Cilincing, Jakarta Utara 14140</p>
+                <p class="text-xs md:text-sm">Telepon: (021) 44850327, Website: www.smkn4jkt.sch.id, Email: info@smkn4jkt.sch.id</p>
+            `
+        };
+
+        const tugasGenap = {
+            judul: "Tugas: Kop Surat Walikota Jakarta Utara",
+            logo: "https://placehold.co/100x100/E2E8F0/4A5568?text=Logo+Pemkot",
+            alt: "Logo Pemerintah Kota Jakarta Utara",
+            teks: `
+                <p class="font-semibold text-sm md:text-base">PEMERINTAH PROVINSI DAERAH KHUSUS IBUKOTA JAKARTA</p>
+                <p class="font-bold text-lg md:text-xl text-blue-800">KANTOR WALIKOTA ADMINISTRASI JAKARTA UTARA</p>
+                <p class="text-xs md:text-sm">Jl. Laksda Yos Sudarso No. 27-29, Kebon Bawang, Tanjung Priok</p>
+                <p class="text-xs md:text-sm">Jakarta Utara, 14320</p>
+                <p class="text-xs md:text-sm">Telepon: (021) 43938434, Website: utara.jakarta.go.id</p>
+            `
+        };
+        
+        // --- Fungsi untuk menampilkan tugas ---
+        function tampilkanTugas() {
+            const absen = parseInt(nomorAbsenInput.value, 10);
+
+            // Validasi input
+            if (isNaN(absen) || nomorAbsenInput.value.trim() === '') {
+                errorMessage.classList.remove('hidden');
+                areaTugas.classList.add('hidden');
+                return;
+            }
+
+            errorMessage.classList.add('hidden');
+            let dataTugas;
+
+            // Cek ganjil atau genap
+            if (absen % 2 !== 0) {
+                // Ganjil
+                dataTugas = tugasGanjil;
+            } else {
+                // Genap
+                dataTugas = tugasGenap;
+            }
+
+            // Masukkan data ke elemen HTML
+            judulTugas.textContent = dataTugas.judul;
+            logoImg.src = dataTugas.logo;
+            logoImg.alt = dataTugas.alt;
+            detailTeks.innerHTML = dataTugas.teks;
+            
+            // Tampilkan area tugas
+            areaTugas.classList.remove('hidden');
+        }
+
+        // --- Tambahkan event listener ke tombol ---
+        cekTugasBtn.addEventListener('click', tampilkanTugas);
+        
+        // --- Tambahkan event listener untuk tombol Enter di input ---
+        nomorAbsenInput.addEventListener('keydown', function(event) {
+            if (event.key === 'Enter') {
+                tampilkanTugas();
+            }
+        });
+
+    </script>
+</body>
+</html>
